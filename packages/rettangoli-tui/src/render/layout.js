@@ -179,14 +179,15 @@ function layoutNode(node, availW, availH) {
   for (const child of children) {
     const margin = getMargin(child);
     const marginMain = d === 'h' ? margin.l + margin.r : margin.t + margin.b;
+    const childMainSpec = d === 'h' ? child.w : child.h;
     
-    if (child.flex && child.flex > 0) {
-      flexTotal += child.flex;
+    // Treat flex > 0 OR main axis size = 'f' as flex children
+    if ((child.flex && child.flex > 0) || childMainSpec === 'f') {
+      flexTotal += child.flex || 1;
     } else {
       // Use explicit size if specified, otherwise measure intrinsic size
-      const childMainSpec = d === 'h' ? child.w : child.h;
       let childMain;
-      if (childMainSpec !== undefined && childMainSpec !== 'f') {
+      if (childMainSpec !== undefined) {
         childMain = resolveSize(childMainSpec, mainSize);
       } else {
         const measured = measure(child);
@@ -203,15 +204,17 @@ function layoutNode(node, availW, availH) {
   for (const child of children) {
     const margin = getMargin(child);
     const marginCross = d === 'h' ? margin.t + margin.b : margin.l + margin.r;
+    const childMainSpec = d === 'h' ? child.w : child.h;
     
     let childMainSize, childCrossSize;
     
-    if (child.flex && child.flex > 0) {
-      childMainSize = Math.floor((child.flex / flexTotal) * remaining);
+    // Treat flex > 0 OR main axis size = 'f' as flex children
+    if ((child.flex && child.flex > 0) || childMainSpec === 'f') {
+      const flexValue = child.flex || 1;
+      childMainSize = Math.floor((flexValue / flexTotal) * remaining);
     } else {
       // Use explicit size if specified, otherwise measure intrinsic size
-      const childMainSpec = d === 'h' ? child.w : child.h;
-      if (childMainSpec !== undefined && childMainSpec !== 'f') {
+      if (childMainSpec !== undefined) {
         childMainSize = resolveSize(childMainSpec, mainSize);
       } else {
         const measured = measure(child);

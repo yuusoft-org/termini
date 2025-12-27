@@ -1,4 +1,4 @@
-file: "../src/parser.js"
+file: "../src/render/parser.js"
 group: parser
 suites: [parseElement, buildTree]
 ---

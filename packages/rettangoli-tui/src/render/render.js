@@ -61,15 +61,19 @@ function buildStyle(node) {
  * Render a text node.
  * @param {object} node
  * @param {Array} output - ansi-json content array
+ * @param {object} inheritedStyle - inherited style from parent
  */
-function renderText(node, output) {
+function renderText(node, output, inheritedStyle = {}) {
   const content = node.content || '';
   if (!content) return;
   
   output.push({ ctrl: 'cursor', to: { row: node.row, col: node.col } });
   
-  const style = buildStyle(node);
-  if (style) {
+  // Merge inherited style with node's own style (node style takes precedence)
+  const nodeStyle = buildStyle(node);
+  const style = { ...inheritedStyle, ...nodeStyle };
+  
+  if (Object.keys(style).length > 0) {
     output.push({ text: content, style });
   } else {
     output.push(content);
@@ -164,13 +168,14 @@ function hasBorder(node) {
  * Render a node and its children.
  * @param {object} node
  * @param {Array} output
+ * @param {object} inheritedStyle - inherited style from parent
  */
-function renderNode(node, output) {
+function renderNode(node, output, inheritedStyle = {}) {
   // Skip absolute positioned nodes (rendered separately)
   if (node.pos === 'abs') return;
   
   if (node.type === 'text') {
-    renderText(node, output);
+    renderText(node, output, inheritedStyle);
     return;
   }
   
@@ -183,10 +188,16 @@ function renderNode(node, output) {
     renderBorder(node, output);
   }
   
+  // Build inherited style for children (include this node's bgc)
+  const childInheritedStyle = { ...inheritedStyle };
+  if (node.bgc) {
+    childInheritedStyle.bg = resolveColor(node.bgc);
+  }
+  
   // Render children
   if (node.children) {
     for (const child of node.children) {
-      renderNode(child, output);
+      renderNode(child, output, childInheritedStyle);
     }
   }
 }
@@ -227,9 +238,16 @@ export function renderToAnsiJson(tree) {
     // Render absolute node and its children
     if (abs.bgc) renderBackground(abs, content);
     if (hasBorder(abs)) renderBorder(abs, content);
+    
+    // Build inherited style for absolute node's children
+    const absInheritedStyle = {};
+    if (abs.bgc) {
+      absInheritedStyle.bg = resolveColor(abs.bgc);
+    }
+    
     if (abs.children) {
       for (const child of abs.children) {
-        renderNode(child, content);
+        renderNode(child, content, absInheritedStyle);
       }
     }
   }

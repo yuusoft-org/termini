@@ -1,4 +1,4 @@
-file: "../src/layout.js"
+file: "../src/render/layout.js"
 group: layout
 suites: [basic, sizing, direction, alignment, spacing, flex, border, absolute]
 ---

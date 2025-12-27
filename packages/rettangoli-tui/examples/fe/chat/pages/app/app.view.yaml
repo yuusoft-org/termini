@@ -1,0 +1,13 @@
+template:
+  - rtgl-view d=v w=f h=f:
+      - rtgl-view w=f h=1 bgc=blue ph=1:
+          - rtgl-text c=white bold: "Chatbot"
+      - rtgl-view flex=1 d=v pv=1 ph=1:
+          $for msg in messages:
+            - rtgl-view d=h:
+                - rtgl-text c="${msg.color}" bold="${msg.bold}": "${msg.prefix}"
+                - rtgl-text: " ${msg.text}"
+      - rtgl-view w=f h=1 bgc=brightBlack ph=1:
+          - rtgl-text dim: "Enter: Send | Esc: Quit"
+      - rtgl-view w=f h=1 ph=1:
+          - rtgl-text c=cyan: "> ${inputText}_"

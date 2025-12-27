@@ -1,4 +1,4 @@
-file: "../src/render.js"
+file: "../src/render/render.js"
 group: render
 suites: [text, styles, background, border, nested, colors]
 ---
@@ -545,7 +545,9 @@ out:
       to:
         row: 1
         col: 1
-    - "Hello"
+    - text: "Hello"
+      style:
+        bg: "blue"
 ---
 case: nested flex containers
 in:

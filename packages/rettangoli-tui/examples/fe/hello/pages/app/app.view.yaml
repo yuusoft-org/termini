@@ -1,0 +1,5 @@
+template:
+  - rtgl-view d=v w=f h=f av=c ah=c:
+      - rtgl-view d=v ah=c g=sm:
+          - rtgl-text bold c=cyan: "Hello, ${name}!"
+          - rtgl-text dim: "Press any key to change name, q to quit"

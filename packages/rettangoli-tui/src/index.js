@@ -2,13 +2,17 @@
  * @fileoverview rettangoli-tui - TUI framework built on ansi-json
  */
 
-import { buildTree } from './parser.js';
-import { layout } from './layout.js';
-import { renderToAnsiJson } from './render.js';
+import { buildTree } from './render/parser.js';
+import { layout } from './render/layout.js';
+import { renderToAnsiJson } from './render/render.js';
 
-export { parseElement, buildTree } from './parser.js';
-export { layout } from './layout.js';
-export { renderToAnsiJson } from './render.js';
+// Render exports
+export { parseElement, buildTree } from './render/parser.js';
+export { layout } from './render/layout.js';
+export { renderToAnsiJson } from './render/render.js';
+
+// FE exports
+export { createTuiPatch } from './fe/patch.js';
 
 /**
  * Render a YAHTML tree to ansi-json.

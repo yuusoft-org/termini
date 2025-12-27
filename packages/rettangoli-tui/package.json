@@ -24,7 +24,10 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "ansi-json": "workspace:*"
+    "ansi-json": "workspace:*",
+    "immer": "^10.1.1",
+    "yaml": "^2.7.0",
+    "jempl": "^0.1.1"
   },
   "devDependencies": {
     "puty": "^0.1.1",
