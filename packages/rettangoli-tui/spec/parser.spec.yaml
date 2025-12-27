@@ -1,0 +1,374 @@
+file: "../src/parser.js"
+group: parser
+suites: [parseElement, buildTree]
+---
+# =============================================================================
+# PARSE ELEMENT
+# =============================================================================
+suite: parseElement
+exportName: parseElement
+---
+case: simple tag
+in:
+  - "rtgl-view"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs: {}
+---
+case: tag with id
+in:
+  - "rtgl-view#header"
+out:
+  tag: "rtgl-view"
+  id: "header"
+  attrs: {}
+---
+case: tag with single attribute
+in:
+  - "rtgl-view d=v"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    d: "v"
+---
+case: tag with multiple attributes
+in:
+  - "rtgl-view d=v w=f h=f"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    d: "v"
+    w: "f"
+    h: "f"
+---
+case: tag with numeric attribute
+in:
+  - "rtgl-view w=80"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    w: 80
+---
+case: tag with zero value
+in:
+  - "rtgl-view p=0"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    p: 0
+---
+case: tag with id and attributes
+in:
+  - "rtgl-view#main d=h w=f h=f bgc=blue"
+out:
+  tag: "rtgl-view"
+  id: "main"
+  attrs:
+    d: "h"
+    w: "f"
+    h: "f"
+    bgc: "blue"
+---
+case: text with flag attributes
+in:
+  - "rtgl-text c=white bold italic"
+out:
+  tag: "rtgl-text"
+  id: null
+  attrs:
+    c: "white"
+    bold: true
+    italic: true
+---
+case: multiple flags
+in:
+  - "rtgl-text bold dim italic underline strike"
+out:
+  tag: "rtgl-text"
+  id: null
+  attrs:
+    bold: true
+    dim: true
+    italic: true
+    underline: true
+    strike: true
+---
+case: percentage width
+in:
+  - "rtgl-view w=50%"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    w: "50%"
+---
+case: percentage height
+in:
+  - "rtgl-view h=25%"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    h: "25%"
+---
+case: spacing tokens
+in:
+  - "rtgl-view p=lg g=sm m=xl"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    p: "lg"
+    g: "sm"
+    m: "xl"
+---
+case: padding variations
+in:
+  - "rtgl-view pt=1 pr=2 pb=3 pl=4"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    pt: 1
+    pr: 2
+    pb: 3
+    pl: 4
+---
+case: padding shorthand
+in:
+  - "rtgl-view ph=2 pv=1"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    ph: 2
+    pv: 1
+---
+case: margin variations
+in:
+  - "rtgl-view mt=1 mr=2 mb=3 ml=4"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    mt: 1
+    mr: 2
+    mb: 3
+    ml: 4
+---
+case: border attributes
+in:
+  - "rtgl-view bs=rounded bc=cyan bw=1"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    bs: "rounded"
+    bc: "cyan"
+    bw: 1
+---
+case: flex attribute
+in:
+  - "rtgl-view flex=1"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    flex: 1
+---
+case: absolute positioning
+in:
+  - "rtgl-view pos=abs top=5 left=10 z=100"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    pos: "abs"
+    top: 5
+    left: 10
+    z: 100
+---
+case: alignment attributes
+in:
+  - "rtgl-view ah=c av=e"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    ah: "c"
+    av: "e"
+---
+case: text alignment
+in:
+  - "rtgl-text ta=c"
+out:
+  tag: "rtgl-text"
+  id: null
+  attrs:
+    ta: "c"
+---
+case: semantic colors
+in:
+  - "rtgl-view bgc=ac"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    bgc: "ac"
+---
+case: complex id with dashes
+in:
+  - "rtgl-view#my-complex-id"
+out:
+  tag: "rtgl-view"
+  id: "my-complex-id"
+  attrs: {}
+---
+# =============================================================================
+# BUILD TREE
+# =============================================================================
+suite: buildTree
+exportName: buildTree
+---
+case: empty array
+in:
+  - []
+out: []
+---
+case: plain text string
+in:
+  - ["Hello"]
+out:
+  - type: "text"
+    content: "Hello"
+---
+case: multiple plain strings
+in:
+  - ["Hello", " ", "World"]
+out:
+  - type: "text"
+    content: "Hello"
+  - type: "text"
+    content: " "
+  - type: "text"
+    content: "World"
+---
+case: simple view
+in:
+  - - "rtgl-view d=v": []
+out:
+  - type: "flex"
+    d: "v"
+    children: []
+---
+case: view without children value
+in:
+  - - "rtgl-view d=h":
+out:
+  - type: "flex"
+    d: "h"
+    children: []
+---
+case: text node with content
+in:
+  - - "rtgl-text c=white bold": "Hello"
+out:
+  - type: "text"
+    c: "white"
+    bold: true
+    content: "Hello"
+---
+case: text node with empty content
+in:
+  - - "rtgl-text": ""
+out:
+  - type: "text"
+    content: ""
+---
+case: nested structure
+in:
+  - - "rtgl-view d=v":
+      - "rtgl-text": "Line 1"
+      - "rtgl-text": "Line 2"
+out:
+  - type: "flex"
+    d: "v"
+    children:
+      - type: "text"
+        content: "Line 1"
+      - type: "text"
+        content: "Line 2"
+---
+case: deeply nested
+in:
+  - - "rtgl-view d=v":
+      - "rtgl-view d=h":
+        - "rtgl-text": "Deep"
+out:
+  - type: "flex"
+    d: "v"
+    children:
+      - type: "flex"
+        d: "h"
+        children:
+          - type: "text"
+            content: "Deep"
+---
+case: view with id
+in:
+  - - "rtgl-view#header w=f": []
+out:
+  - type: "flex"
+    id: "header"
+    w: "f"
+    children: []
+---
+case: mixed content types
+in:
+  - - "rtgl-view d=v":
+      - "Plain text"
+      - "rtgl-text c=red": "Styled"
+      - "More plain"
+out:
+  - type: "flex"
+    d: "v"
+    children:
+      - type: "text"
+        content: "Plain text"
+      - type: "text"
+        c: "red"
+        content: "Styled"
+      - type: "text"
+        content: "More plain"
+---
+case: sibling views
+in:
+  - - "rtgl-view#a": []
+    - "rtgl-view#b": []
+out:
+  - type: "flex"
+    id: "a"
+    children: []
+  - type: "flex"
+    id: "b"
+    children: []
+---
+case: preserves all attributes
+in:
+  - - "rtgl-view d=h w=50 h=20 p=2 g=1 bgc=blue ah=c av=c": []
+out:
+  - type: "flex"
+    d: "h"
+    w: 50
+    h: 20
+    p: 2
+    g: 1
+    bgc: "blue"
+    ah: "c"
+    av: "c"
+    children: []

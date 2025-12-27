@@ -1,0 +1,722 @@
+file: "../src/render.js"
+group: render
+suites: [text, styles, background, border, nested, colors]
+---
+# =============================================================================
+# TEXT RENDERING
+# =============================================================================
+suite: text
+exportName: renderToAnsiJson
+---
+case: simple text node
+in:
+  - type: "text"
+    content: "Hello"
+    row: 1
+    col: 1
+    computedWidth: 5
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - "Hello"
+---
+case: text at offset position
+in:
+  - type: "text"
+    content: "Hi"
+    row: 5
+    col: 10
+    computedWidth: 2
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 5
+        col: 10
+    - "Hi"
+---
+case: empty text
+in:
+  - type: "text"
+    content: ""
+    row: 1
+    col: 1
+    computedWidth: 0
+    computedHeight: 1
+out:
+  content: []
+---
+case: text with newlines (not split)
+in:
+  - type: "text"
+    content: "A\nB"
+    row: 1
+    col: 1
+    computedWidth: 1
+    computedHeight: 2
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - "A\nB"
+---
+# =============================================================================
+# TEXT STYLES
+# =============================================================================
+suite: styles
+exportName: renderToAnsiJson
+---
+case: text with color
+in:
+  - type: "text"
+    content: "Red"
+    c: "red"
+    row: 1
+    col: 1
+    computedWidth: 3
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "Red"
+      style:
+        fg: "red"
+---
+case: text with bold
+in:
+  - type: "text"
+    content: "Bold"
+    bold: true
+    row: 1
+    col: 1
+    computedWidth: 4
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "Bold"
+      style:
+        bold: true
+---
+case: text with dim
+in:
+  - type: "text"
+    content: "Dim"
+    dim: true
+    row: 1
+    col: 1
+    computedWidth: 3
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "Dim"
+      style:
+        dim: true
+---
+case: text with italic
+in:
+  - type: "text"
+    content: "Italic"
+    italic: true
+    row: 1
+    col: 1
+    computedWidth: 6
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "Italic"
+      style:
+        italic: true
+---
+case: text with underline
+in:
+  - type: "text"
+    content: "Under"
+    underline: true
+    row: 1
+    col: 1
+    computedWidth: 5
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "Under"
+      style:
+        underline: true
+---
+case: text with strike
+in:
+  - type: "text"
+    content: "Strike"
+    strike: true
+    row: 1
+    col: 1
+    computedWidth: 6
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "Strike"
+      style:
+        strike: true
+---
+case: text with multiple styles
+in:
+  - type: "text"
+    content: "Fancy"
+    c: "cyan"
+    bold: true
+    italic: true
+    row: 1
+    col: 1
+    computedWidth: 5
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "Fancy"
+      style:
+        fg: "cyan"
+        bold: true
+        italic: true
+---
+# =============================================================================
+# BACKGROUND
+# =============================================================================
+suite: background
+exportName: renderToAnsiJson
+---
+case: flex with background 1 row
+in:
+  - type: "flex"
+    bgc: "blue"
+    row: 1
+    col: 1
+    computedWidth: 5
+    computedHeight: 1
+    children: []
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "     "
+      style:
+        bg: "blue"
+---
+case: flex with background multiple rows
+in:
+  - type: "flex"
+    bgc: "red"
+    row: 1
+    col: 1
+    computedWidth: 3
+    computedHeight: 3
+    children: []
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "   "
+      style:
+        bg: "red"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 1
+    - text: "   "
+      style:
+        bg: "red"
+    - ctrl: "cursor"
+      to:
+        row: 3
+        col: 1
+    - text: "   "
+      style:
+        bg: "red"
+---
+case: flex with background at offset
+in:
+  - type: "flex"
+    bgc: "green"
+    row: 5
+    col: 10
+    computedWidth: 4
+    computedHeight: 2
+    children: []
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 5
+        col: 10
+    - text: "    "
+      style:
+        bg: "green"
+    - ctrl: "cursor"
+      to:
+        row: 6
+        col: 10
+    - text: "    "
+      style:
+        bg: "green"
+---
+case: no background if bgc not set
+in:
+  - type: "flex"
+    row: 1
+    col: 1
+    computedWidth: 5
+    computedHeight: 2
+    children: []
+out:
+  content: []
+---
+# =============================================================================
+# BORDER
+# =============================================================================
+suite: border
+exportName: renderToAnsiJson
+---
+case: single border
+in:
+  - type: "flex"
+    bs: "single"
+    bc: "white"
+    row: 1
+    col: 1
+    computedWidth: 5
+    computedHeight: 3
+    children: []
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "┌───┐"
+      style:
+        fg: "white"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 1
+    - text: "│"
+      style:
+        fg: "white"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 5
+    - text: "│"
+      style:
+        fg: "white"
+    - ctrl: "cursor"
+      to:
+        row: 3
+        col: 1
+    - text: "└───┘"
+      style:
+        fg: "white"
+---
+case: double border
+in:
+  - type: "flex"
+    bs: "double"
+    bc: "cyan"
+    row: 1
+    col: 1
+    computedWidth: 5
+    computedHeight: 3
+    children: []
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "╔═══╗"
+      style:
+        fg: "cyan"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 1
+    - text: "║"
+      style:
+        fg: "cyan"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 5
+    - text: "║"
+      style:
+        fg: "cyan"
+    - ctrl: "cursor"
+      to:
+        row: 3
+        col: 1
+    - text: "╚═══╝"
+      style:
+        fg: "cyan"
+---
+case: rounded border
+in:
+  - type: "flex"
+    bs: "rounded"
+    row: 1
+    col: 1
+    computedWidth: 4
+    computedHeight: 3
+    children: []
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - "╭──╮"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 1
+    - "│"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 4
+    - "│"
+    - ctrl: "cursor"
+      to:
+        row: 3
+        col: 1
+    - "╰──╯"
+---
+case: heavy border
+in:
+  - type: "flex"
+    bs: "heavy"
+    row: 1
+    col: 1
+    computedWidth: 4
+    computedHeight: 3
+    children: []
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - "┏━━┓"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 1
+    - "┃"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 4
+    - "┃"
+    - ctrl: "cursor"
+      to:
+        row: 3
+        col: 1
+    - "┗━━┛"
+---
+case: ascii border
+in:
+  - type: "flex"
+    bs: "ascii"
+    row: 1
+    col: 1
+    computedWidth: 4
+    computedHeight: 3
+    children: []
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - "+--+"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 1
+    - "|"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 4
+    - "|"
+    - ctrl: "cursor"
+      to:
+        row: 3
+        col: 1
+    - "+--+"
+---
+case: minimal border (2x2)
+in:
+  - type: "flex"
+    bs: "single"
+    row: 1
+    col: 1
+    computedWidth: 2
+    computedHeight: 2
+    children: []
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - "┌┐"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 1
+    - "└┘"
+---
+# =============================================================================
+# NESTED RENDERING
+# =============================================================================
+suite: nested
+exportName: renderToAnsiJson
+---
+case: flex with text child
+in:
+  - type: "flex"
+    bgc: "blue"
+    row: 1
+    col: 1
+    computedWidth: 10
+    computedHeight: 1
+    children:
+      - type: "text"
+        content: "Hello"
+        row: 1
+        col: 1
+        computedWidth: 5
+        computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "          "
+      style:
+        bg: "blue"
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - "Hello"
+---
+case: nested flex containers
+in:
+  - type: "flex"
+    bgc: "blue"
+    row: 1
+    col: 1
+    computedWidth: 10
+    computedHeight: 3
+    children:
+      - type: "flex"
+        bgc: "red"
+        row: 1
+        col: 1
+        computedWidth: 5
+        computedHeight: 2
+        children: []
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "          "
+      style:
+        bg: "blue"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 1
+    - text: "          "
+      style:
+        bg: "blue"
+    - ctrl: "cursor"
+      to:
+        row: 3
+        col: 1
+    - text: "          "
+      style:
+        bg: "blue"
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "     "
+      style:
+        bg: "red"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 1
+    - text: "     "
+      style:
+        bg: "red"
+---
+# =============================================================================
+# SEMANTIC COLORS
+# =============================================================================
+suite: colors
+exportName: renderToAnsiJson
+---
+case: accent color
+in:
+  - type: "flex"
+    bgc: "ac"
+    row: 1
+    col: 1
+    computedWidth: 3
+    computedHeight: 1
+    children: []
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "   "
+      style:
+        bg: "cyan"
+---
+case: muted color
+in:
+  - type: "text"
+    content: "Muted"
+    c: "mu-fg"
+    row: 1
+    col: 1
+    computedWidth: 5
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "Muted"
+      style:
+        fg: "brightBlack"
+---
+case: error color
+in:
+  - type: "text"
+    content: "Error"
+    c: "er"
+    row: 1
+    col: 1
+    computedWidth: 5
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "Error"
+      style:
+        fg: "red"
+---
+case: success color
+in:
+  - type: "text"
+    content: "OK"
+    c: "su"
+    row: 1
+    col: 1
+    computedWidth: 2
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "OK"
+      style:
+        fg: "green"
+---
+case: warning color
+in:
+  - type: "text"
+    content: "Warn"
+    c: "wa"
+    row: 1
+    col: 1
+    computedWidth: 4
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "Warn"
+      style:
+        fg: "yellow"
+---
+case: direct ansi color passthrough
+in:
+  - type: "text"
+    content: "Magenta"
+    c: "magenta"
+    row: 1
+    col: 1
+    computedWidth: 7
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "Magenta"
+      style:
+        fg: "magenta"

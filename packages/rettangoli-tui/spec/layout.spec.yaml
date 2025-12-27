@@ -1,0 +1,862 @@
+file: "../src/layout.js"
+group: layout
+suites: [basic, sizing, direction, alignment, spacing, flex, border, absolute]
+---
+# =============================================================================
+# BASIC LAYOUT
+# =============================================================================
+suite: basic
+exportName: layout
+---
+case: single text node in array
+in:
+  - - type: "text"
+      content: "Hello"
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  d: "v"
+  w: "f"
+  h: "f"
+  computedWidth: 80
+  computedHeight: 24
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "Hello"
+      computedWidth: 5
+      computedHeight: 1
+      row: 1
+      col: 1
+---
+case: empty flex container
+in:
+  - type: "flex"
+    w: 40
+    h: 10
+    children: []
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  w: 40
+  h: 10
+  computedWidth: 40
+  computedHeight: 10
+  row: 1
+  col: 1
+  children: []
+---
+case: flex fills available space
+in:
+  - type: "flex"
+    w: "f"
+    h: "f"
+    children: []
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  w: "f"
+  h: "f"
+  computedWidth: 80
+  computedHeight: 24
+  row: 1
+  col: 1
+  children: []
+---
+case: multiline text
+in:
+  - type: "text"
+    content: "Line1\nLine2\nLine3"
+  - cols: 80
+    rows: 24
+out:
+  type: "text"
+  content: "Line1\nLine2\nLine3"
+  computedWidth: 5
+  computedHeight: 3
+  row: 1
+  col: 1
+---
+case: empty text
+in:
+  - type: "text"
+    content: ""
+  - cols: 80
+    rows: 24
+out:
+  type: "text"
+  content: ""
+  computedWidth: 0
+  computedHeight: 1
+  row: 1
+  col: 1
+---
+# =============================================================================
+# SIZING
+# =============================================================================
+suite: sizing
+exportName: layout
+---
+case: fixed width and height
+in:
+  - type: "flex"
+    w: 40
+    h: 10
+    children: []
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  w: 40
+  h: 10
+  computedWidth: 40
+  computedHeight: 10
+  row: 1
+  col: 1
+  children: []
+---
+case: percentage width
+in:
+  - type: "flex"
+    w: "50%"
+    h: 10
+    children: []
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  w: "50%"
+  h: 10
+  computedWidth: 40
+  computedHeight: 10
+  row: 1
+  col: 1
+  children: []
+---
+case: percentage height
+in:
+  - type: "flex"
+    w: 40
+    h: "50%"
+    children: []
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  w: 40
+  h: "50%"
+  computedWidth: 40
+  computedHeight: 12
+  row: 1
+  col: 1
+  children: []
+---
+case: both percentage
+in:
+  - type: "flex"
+    w: "25%"
+    h: "25%"
+    children: []
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  w: "25%"
+  h: "25%"
+  computedWidth: 20
+  computedHeight: 6
+  row: 1
+  col: 1
+  children: []
+---
+case: small viewport
+in:
+  - type: "flex"
+    w: "f"
+    h: "f"
+    children: []
+  - cols: 20
+    rows: 5
+out:
+  type: "flex"
+  w: "f"
+  h: "f"
+  computedWidth: 20
+  computedHeight: 5
+  row: 1
+  col: 1
+  children: []
+---
+# =============================================================================
+# DIRECTION
+# =============================================================================
+suite: direction
+exportName: layout
+---
+case: vertical stacks children
+in:
+  - type: "flex"
+    d: "v"
+    w: 20
+    h: 10
+    children:
+      - type: "text"
+        content: "A"
+      - type: "text"
+        content: "B"
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  d: "v"
+  w: 20
+  h: 10
+  computedWidth: 20
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "A"
+      computedWidth: 1
+      computedHeight: 1
+      row: 1
+      col: 1
+    - type: "text"
+      content: "B"
+      computedWidth: 1
+      computedHeight: 1
+      row: 2
+      col: 1
+---
+case: horizontal stacks children
+in:
+  - type: "flex"
+    d: "h"
+    w: 20
+    h: 10
+    children:
+      - type: "text"
+        content: "A"
+      - type: "text"
+        content: "B"
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  d: "h"
+  w: 20
+  h: 10
+  computedWidth: 20
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "A"
+      computedWidth: 1
+      computedHeight: 1
+      row: 1
+      col: 1
+    - type: "text"
+      content: "B"
+      computedWidth: 1
+      computedHeight: 1
+      row: 1
+      col: 2
+---
+case: default direction is vertical
+in:
+  - type: "flex"
+    w: 20
+    h: 10
+    children:
+      - type: "text"
+        content: "A"
+      - type: "text"
+        content: "B"
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  w: 20
+  h: 10
+  computedWidth: 20
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "A"
+      computedWidth: 1
+      computedHeight: 1
+      row: 1
+      col: 1
+    - type: "text"
+      content: "B"
+      computedWidth: 1
+      computedHeight: 1
+      row: 2
+      col: 1
+---
+# =============================================================================
+# ALIGNMENT
+# =============================================================================
+suite: alignment
+exportName: layout
+---
+case: horizontal center in vertical layout
+in:
+  - type: "flex"
+    d: "v"
+    w: 20
+    h: 10
+    ah: "c"
+    children:
+      - type: "text"
+        content: "Hi"
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  d: "v"
+  w: 20
+  h: 10
+  ah: "c"
+  computedWidth: 20
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "Hi"
+      computedWidth: 2
+      computedHeight: 1
+      row: 1
+      col: 10
+---
+case: horizontal end in vertical layout
+in:
+  - type: "flex"
+    d: "v"
+    w: 20
+    h: 10
+    ah: "e"
+    children:
+      - type: "text"
+        content: "Hi"
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  d: "v"
+  w: 20
+  h: 10
+  ah: "e"
+  computedWidth: 20
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "Hi"
+      computedWidth: 2
+      computedHeight: 1
+      row: 1
+      col: 19
+---
+case: vertical center in horizontal layout
+in:
+  - type: "flex"
+    d: "h"
+    w: 20
+    h: 10
+    av: "c"
+    children:
+      - type: "text"
+        content: "Hi"
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  d: "h"
+  w: 20
+  h: 10
+  av: "c"
+  computedWidth: 20
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "Hi"
+      computedWidth: 2
+      computedHeight: 1
+      row: 5
+      col: 1
+---
+case: vertical end in horizontal layout
+in:
+  - type: "flex"
+    d: "h"
+    w: 20
+    h: 10
+    av: "e"
+    children:
+      - type: "text"
+        content: "Hi"
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  d: "h"
+  w: 20
+  h: 10
+  av: "e"
+  computedWidth: 20
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "Hi"
+      computedWidth: 2
+      computedHeight: 1
+      row: 10
+      col: 1
+---
+# =============================================================================
+# SPACING (padding, margin, gap)
+# =============================================================================
+suite: spacing
+exportName: layout
+---
+case: padding offsets children
+in:
+  - type: "flex"
+    w: 20
+    h: 10
+    p: 2
+    children:
+      - type: "text"
+        content: "Hi"
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  w: 20
+  h: 10
+  p: 2
+  computedWidth: 20
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "Hi"
+      computedWidth: 2
+      computedHeight: 1
+      row: 3
+      col: 3
+---
+case: gap between vertical children
+in:
+  - type: "flex"
+    d: "v"
+    w: 20
+    h: 10
+    g: 2
+    children:
+      - type: "text"
+        content: "A"
+      - type: "text"
+        content: "B"
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  d: "v"
+  w: 20
+  h: 10
+  g: 2
+  computedWidth: 20
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "A"
+      computedWidth: 1
+      computedHeight: 1
+      row: 1
+      col: 1
+    - type: "text"
+      content: "B"
+      computedWidth: 1
+      computedHeight: 1
+      row: 4
+      col: 1
+---
+case: gap between horizontal children
+in:
+  - type: "flex"
+    d: "h"
+    w: 20
+    h: 10
+    g: 3
+    children:
+      - type: "text"
+        content: "A"
+      - type: "text"
+        content: "B"
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  d: "h"
+  w: 20
+  h: 10
+  g: 3
+  computedWidth: 20
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "A"
+      computedWidth: 1
+      computedHeight: 1
+      row: 1
+      col: 1
+    - type: "text"
+      content: "B"
+      computedWidth: 1
+      computedHeight: 1
+      row: 1
+      col: 5
+---
+case: margin on child
+in:
+  - type: "flex"
+    d: "v"
+    w: 20
+    h: 10
+    children:
+      - type: "text"
+        content: "A"
+        mt: 2
+        ml: 3
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  d: "v"
+  w: 20
+  h: 10
+  computedWidth: 20
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "A"
+      mt: 2
+      ml: 3
+      computedWidth: 1
+      computedHeight: 1
+      row: 3
+      col: 4
+---
+case: spacing token lg
+in:
+  - type: "flex"
+    w: 20
+    h: 10
+    p: "lg"
+    children:
+      - type: "text"
+        content: "X"
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  w: 20
+  h: 10
+  p: "lg"
+  computedWidth: 20
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "X"
+      computedWidth: 1
+      computedHeight: 1
+      row: 3
+      col: 3
+---
+# =============================================================================
+# FLEX GROW
+# =============================================================================
+suite: flex
+exportName: layout
+---
+case: single flex child fills space
+in:
+  - type: "flex"
+    d: "v"
+    w: 20
+    h: 10
+    children:
+      - type: "flex"
+        flex: 1
+        children: []
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  d: "v"
+  w: 20
+  h: 10
+  computedWidth: 20
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "flex"
+      flex: 1
+      computedWidth: 20
+      computedHeight: 10
+      row: 1
+      col: 1
+      children: []
+---
+case: two flex children split space
+in:
+  - type: "flex"
+    d: "v"
+    w: 20
+    h: 10
+    children:
+      - type: "flex"
+        flex: 1
+        children: []
+      - type: "flex"
+        flex: 1
+        children: []
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  d: "v"
+  w: 20
+  h: 10
+  computedWidth: 20
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "flex"
+      flex: 1
+      computedWidth: 20
+      computedHeight: 5
+      row: 1
+      col: 1
+      children: []
+    - type: "flex"
+      flex: 1
+      computedWidth: 20
+      computedHeight: 5
+      row: 6
+      col: 1
+      children: []
+---
+case: flex with different weights
+in:
+  - type: "flex"
+    d: "h"
+    w: 30
+    h: 10
+    children:
+      - type: "flex"
+        flex: 1
+        children: []
+      - type: "flex"
+        flex: 2
+        children: []
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  d: "h"
+  w: 30
+  h: 10
+  computedWidth: 30
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "flex"
+      flex: 1
+      computedWidth: 10
+      computedHeight: 10
+      row: 1
+      col: 1
+      children: []
+    - type: "flex"
+      flex: 2
+      computedWidth: 20
+      computedHeight: 10
+      row: 1
+      col: 11
+      children: []
+---
+case: fixed and flex mixed
+in:
+  - type: "flex"
+    d: "h"
+    w: 30
+    h: 10
+    children:
+      - type: "flex"
+        w: 10
+        children: []
+      - type: "flex"
+        flex: 1
+        children: []
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  d: "h"
+  w: 30
+  h: 10
+  computedWidth: 30
+  computedHeight: 10
+  row: 1
+  col: 1
+  children:
+    - type: "flex"
+      w: 10
+      computedWidth: 10
+      computedHeight: 10
+      row: 1
+      col: 1
+      children: []
+    - type: "flex"
+      flex: 1
+      computedWidth: 20
+      computedHeight: 10
+      row: 1
+      col: 11
+      children: []
+---
+# =============================================================================
+# BORDER
+# =============================================================================
+suite: border
+exportName: layout
+---
+case: border reduces content area
+in:
+  - type: "flex"
+    w: 10
+    h: 5
+    bs: "single"
+    children:
+      - type: "text"
+        content: "Hi"
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  w: 10
+  h: 5
+  bs: "single"
+  computedWidth: 10
+  computedHeight: 5
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "Hi"
+      computedWidth: 2
+      computedHeight: 1
+      row: 2
+      col: 2
+---
+case: border with padding
+in:
+  - type: "flex"
+    w: 12
+    h: 6
+    bs: "single"
+    p: 1
+    children:
+      - type: "text"
+        content: "X"
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  w: 12
+  h: 6
+  bs: "single"
+  p: 1
+  computedWidth: 12
+  computedHeight: 6
+  row: 1
+  col: 1
+  children:
+    - type: "text"
+      content: "X"
+      computedWidth: 1
+      computedHeight: 1
+      row: 3
+      col: 3
+---
+# =============================================================================
+# ABSOLUTE POSITIONING
+# =============================================================================
+suite: absolute
+exportName: layout
+---
+case: absolute node position
+in:
+  - type: "flex"
+    w: "f"
+    h: "f"
+    children:
+      - type: "flex"
+        pos: "abs"
+        top: 5
+        left: 10
+        w: 20
+        h: 5
+        children: []
+  - cols: 80
+    rows: 24
+out:
+  type: "flex"
+  w: "f"
+  h: "f"
+  computedWidth: 80
+  computedHeight: 24
+  row: 1
+  col: 1
+  children:
+    - type: "flex"
+      pos: "abs"
+      top: 5
+      left: 10
+      w: 20
+      h: 5
+      computedWidth: 20
+      computedHeight: 5
+      row: 6
+      col: 11
+      children: []
