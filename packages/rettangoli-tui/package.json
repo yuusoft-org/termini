@@ -1,0 +1,33 @@
+{
+  "name": "rettangoli-tui",
+  "version": "0.1.0",
+  "description": "TUI framework built on ansi-json",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "example:hello": "node examples/hello.js",
+    "example:box": "node examples/box.js",
+    "example:layout": "node examples/layout.js",
+    "example:menu": "node examples/menu.js",
+    "example:colors": "node examples/colors.js"
+  },
+  "keywords": [
+    "tui",
+    "terminal",
+    "ansi",
+    "cli"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "ansi-json": "workspace:*"
+  },
+  "devDependencies": {
+    "puty": "^0.1.1",
+    "vitest": "^4.0.16"
+  }
+}

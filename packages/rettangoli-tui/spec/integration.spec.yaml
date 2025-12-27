@@ -1,0 +1,185 @@
+file: "../src/index.js"
+group: integration
+suites: [render]
+---
+suite: render
+exportName: render
+---
+case: simple text
+in:
+  - - "rtgl-text": "Hello"
+  - cols: 80
+    rows: 24
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - "Hello"
+---
+case: styled text
+in:
+  - - "rtgl-text c=cyan bold": "Hi"
+  - cols: 80
+    rows: 24
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "Hi"
+      style:
+        fg: "cyan"
+        bold: true
+---
+case: view with background
+in:
+  - - "rtgl-view w=5 h=1 bgc=blue": []
+  - cols: 80
+    rows: 24
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "     "
+      style:
+        bg: "blue"
+---
+case: nested view with text
+in:
+  - - "rtgl-view d=v w=20 h=5 bgc=blue":
+      - "rtgl-text c=white": "Title"
+  - cols: 80
+    rows: 24
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "                    "
+      style:
+        bg: "blue"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 1
+    - text: "                    "
+      style:
+        bg: "blue"
+    - ctrl: "cursor"
+      to:
+        row: 3
+        col: 1
+    - text: "                    "
+      style:
+        bg: "blue"
+    - ctrl: "cursor"
+      to:
+        row: 4
+        col: 1
+    - text: "                    "
+      style:
+        bg: "blue"
+    - ctrl: "cursor"
+      to:
+        row: 5
+        col: 1
+    - text: "                    "
+      style:
+        bg: "blue"
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "Title"
+      style:
+        fg: "white"
+---
+case: horizontal layout
+in:
+  - - "rtgl-view d=h w=10 h=1":
+      - "rtgl-text": "A"
+      - "rtgl-text": "B"
+  - cols: 80
+    rows: 24
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - "A"
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 2
+    - "B"
+---
+case: padding
+in:
+  - - "rtgl-view w=10 h=3 p=1":
+      - "rtgl-text": "X"
+  - cols: 80
+    rows: 24
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 2
+    - "X"
+---
+case: centered text
+in:
+  - - "rtgl-view d=v w=10 h=1 ah=c":
+      - "rtgl-text": "Hi"
+  - cols: 80
+    rows: 24
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 5
+    - "Hi"
+---
+case: border box
+in:
+  - - "rtgl-view w=5 h=3 bs=single bc=white": []
+  - cols: 80
+    rows: 24
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "┌───┐"
+      style:
+        fg: "white"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 1
+    - text: "│"
+      style:
+        fg: "white"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 5
+    - text: "│"
+      style:
+        fg: "white"
+    - ctrl: "cursor"
+      to:
+        row: 3
+        col: 1
+    - text: "└───┘"
+      style:
+        fg: "white"
