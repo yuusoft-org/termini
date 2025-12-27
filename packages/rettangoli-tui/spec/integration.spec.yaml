@@ -98,6 +98,7 @@ out:
         col: 1
     - text: "Title"
       style:
+        bg: "blue"
         fg: "white"
 ---
 case: horizontal layout

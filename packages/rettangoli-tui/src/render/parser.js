@@ -35,6 +35,11 @@ export function parseElement(decl) {
     if (eqIdx !== -1) {
       const key = part.slice(0, eqIdx);
       let value = part.slice(eqIdx + 1);
+      // Strip quotes if present
+      if ((value.startsWith('"') && value.endsWith('"')) ||
+          (value.startsWith("'") && value.endsWith("'"))) {
+        value = value.slice(1, -1);
+      }
       // Try to parse as number
       if (/^\d+$/.test(value)) {
         value = parseInt(value, 10);

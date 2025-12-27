@@ -1,0 +1,10 @@
+template:
+  - rtgl-view d=v w=f h=f:
+      - rtgl-view w=f h=1 bgc=blue ph=1:
+          - rtgl-text c=white bold: "Select an Option"
+      - rtgl-view flex=1 d=v p=1:
+          $for item in items:
+            - rtgl-view d=h:
+                - rtgl-text c="${item.color}": "${item.prefix} ${item.label}"
+      - rtgl-view w=f h=1 bgc=brightBlack ph=1:
+          - rtgl-text dim: "↑↓ Navigate  Enter Select  q Quit"
