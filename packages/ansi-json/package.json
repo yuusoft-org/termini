@@ -1,0 +1,26 @@
+{
+  "name": "ansi-json",
+  "version": "0.1.0",
+  "description": "Convert JSON to ANSI escape sequences",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "ansi",
+    "terminal",
+    "tui",
+    "cli",
+    "json"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "puty": "^0.1.1",
+    "vitest": "^4.0.16"
+  }
+}

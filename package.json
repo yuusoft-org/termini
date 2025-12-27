@@ -1,0 +1,10 @@
+{
+  "name": "termini",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "bun --filter '*' test"
+  }
+}
