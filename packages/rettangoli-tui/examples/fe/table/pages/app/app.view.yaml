@@ -2,26 +2,35 @@ template:
   - rtgl-view d=v w=f h=f:
       - rtgl-view w=f h=1 bgc=cyan ph=1:
           - rtgl-text c=black bold: "Todo List"
-      - rtgl-view w=f h=1 bgc=brightBlack ph=1:
-          - rtgl-view d=h w=f:
-              - rtgl-view w=4:
-                  - rtgl-text bold: "#"
-              - rtgl-view w=30:
-                  - rtgl-text bold: "Task"
-              - rtgl-view w=10:
-                  - rtgl-text bold: "Status"
-              - rtgl-view flex=1:
-                  - rtgl-text bold: "Priority"
-      - rtgl-view flex=1 d=v:
-          $for item in items:
-            - rtgl-view d=h w=f h=1 ph=1 bgc="${item.bgc}":
-                - rtgl-view w=4:
-                    - rtgl-text c="${item.color}": "${item.index}"
-                - rtgl-view w=30:
-                    - rtgl-text c="${item.color}": "${item.task}"
-                - rtgl-view w=10:
-                    - rtgl-text c="${item.statusColor}": "${item.status}"
-                - rtgl-view flex=1:
-                    - rtgl-text c="${item.priorityColor}": "${item.priority}"
+      - rtgl-view d=h flex=1:
+          - rtgl-view d=v w=35:
+              - rtgl-view w=f h=1 bgc=brightBlack ph=1:
+                  - rtgl-view d=h w=f:
+                      - rtgl-view w=3:
+                          - rtgl-text bold: "#"
+                      - rtgl-view w=22:
+                          - rtgl-text bold: "Task"
+                      - rtgl-view w=3:
+                          - rtgl-text bold: "S"
+                      - rtgl-view w=3:
+                          - rtgl-text bold: "P"
+              - rtgl-view flex=1 d=v:
+                  $for item in items:
+                    - rtgl-view d=h w=f h=1 ph=1 bgc="${item.bgc}":
+                        - rtgl-view w=3:
+                            - rtgl-text c="${item.color}": "${item.index}"
+                        - rtgl-view w=22:
+                            - rtgl-text c="${item.color}": "${item.task}"
+                        - rtgl-view w=3:
+                            - rtgl-text c="${item.statusColor}": "${item.status}"
+                        - rtgl-view w=3:
+                            - rtgl-text c="${item.priorityColor}": "${item.priority}"
+          - rtgl-view d=v flex=1 pl=1:
+              - rtgl-view w=f h=1 bgc=brightBlack ph=1:
+                  - rtgl-text bold: "Details"
+              - rtgl-view flex=1 d=v pv=1:
+                  $for line in contentLines:
+                    - rtgl-view w=f h=1:
+                        - rtgl-text: "${line.text}"
       - rtgl-view w=f h=1 bgc=brightBlack ph=1:
           - rtgl-text dim: "j/k Navigate | Space Toggle | d Delete | q Quit"
