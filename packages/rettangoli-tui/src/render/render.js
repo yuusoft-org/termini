@@ -35,7 +35,7 @@ const COLOR_MAP = {
  */
 function resolveColor(color) {
   if (!color) return null;
-  return COLOR_MAP[color] || color;
+  return Object.hasOwn(COLOR_MAP, color) ? COLOR_MAP[color] : color;
 }
 
 /**
@@ -108,7 +108,7 @@ function renderBackground(node, output) {
 function renderBorder(node, output) {
   const bs = node.bs || 'single';
   const bc = resolveColor(node.bc);
-  const chars = BORDERS[bs] || BORDERS.single;
+  const chars = Object.hasOwn(BORDERS, bs) ? BORDERS[bs] : BORDERS.single;
   
   const w = node.computedWidth;
   const h = node.computedHeight;
@@ -161,7 +161,8 @@ function renderBorder(node, output) {
  * @returns {boolean}
  */
 function hasBorder(node) {
-  return !!(node.bc || node.bs || (node.bw && node.bw > 0));
+  if (node.bw !== undefined && node.bw !== null) return node.bw > 0;
+  return !!(node.bc || node.bs);
 }
 
 /**

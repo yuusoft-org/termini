@@ -722,3 +722,67 @@ out:
     - text: "Magenta"
       style:
         fg: "magenta"
+---
+case: prototype name passes through as color string
+in:
+  - type: "text"
+    content: "X"
+    c: "toString"
+    row: 1
+    col: 1
+    computedWidth: 1
+    computedHeight: 1
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - text: "X"
+      style:
+        fg: "toString"
+---
+case: zero border width renders no border
+in:
+  - type: "flex"
+    bc: "red"
+    bw: 0
+    row: 1
+    col: 1
+    computedWidth: 3
+    computedHeight: 3
+    children: []
+out:
+  content: []
+---
+case: unknown border style falls back to single
+in:
+  - type: "flex"
+    bs: "toString"
+    row: 1
+    col: 1
+    computedWidth: 3
+    computedHeight: 3
+    children: []
+out:
+  content:
+    - ctrl: "cursor"
+      to:
+        row: 1
+        col: 1
+    - "┌─┐"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 1
+    - "│"
+    - ctrl: "cursor"
+      to:
+        row: 2
+        col: 3
+    - "│"
+    - ctrl: "cursor"
+      to:
+        row: 3
+        col: 1
+    - "└─┘"

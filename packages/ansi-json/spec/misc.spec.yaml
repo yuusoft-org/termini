@@ -1,6 +1,6 @@
 file: "../src/index.js"
 group: misc
-suites: [reset, bell, title, link, altbuffer, clipboard, raw]
+suites: [reset, bell, title, link, altbuffer, clipboard, raw, sanitize]
 ---
 # =============================================================================
 # RESET
@@ -374,3 +374,32 @@ in:
       - ctrl: raw
         sequence: "[31m"
 out: "\x1b[1m\x1b[31m"
+---
+# =============================================================================
+# OSC SANITIZING
+# =============================================================================
+suite: sanitize
+exportName: render
+---
+case: title strips escape and bell
+in:
+  - content:
+      - ctrl: title
+        text: "Hi\x07\x1b[31mthere"
+out: "\x1b]0;Hi[31mthere\x07"
+---
+case: link url strips bell
+in:
+  - content:
+      - ctrl: link
+        url: "https://example.com/\x07evil"
+        text: "Click"
+out: "\x1b]8;;https://example.com/evil\x07Click\x1b]8;;\x07"
+---
+case: unknown clipboard target falls back to clipboard
+in:
+  - content:
+      - ctrl: clipboard
+        content: "Hello"
+        target: toString
+out: "\x1b]52;c;SGVsbG8=\x07"
