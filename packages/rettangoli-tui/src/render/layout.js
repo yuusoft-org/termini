@@ -17,7 +17,16 @@ const SPACING = { xs: 1, sm: 1, md: 2, lg: 2, xl: 3 };
 function resolveSpacing(value) {
   if (value === undefined || value === null) return 0;
   if (typeof value === 'number') return value;
-  return SPACING[value] || 0;
+  return Object.hasOwn(SPACING, value) ? SPACING[value] : 0;
+}
+
+/**
+ * Pick the first defined spacing value, so an explicit 0 wins.
+ * @param {...*} values
+ * @returns {*}
+ */
+function pickSpacing(...values) {
+  return values.find(v => v !== undefined && v !== null);
 }
 
 /**
@@ -41,14 +50,11 @@ function resolveSize(size, available) {
  * @returns {{ t: number, r: number, b: number, l: number }}
  */
 function getPadding(node) {
-  const p = resolveSpacing(node.p);
-  const ph = resolveSpacing(node.ph);
-  const pv = resolveSpacing(node.pv);
   return {
-    t: resolveSpacing(node.pt) || pv || p,
-    r: resolveSpacing(node.pr) || ph || p,
-    b: resolveSpacing(node.pb) || pv || p,
-    l: resolveSpacing(node.pl) || ph || p
+    t: resolveSpacing(pickSpacing(node.pt, node.pv, node.p)),
+    r: resolveSpacing(pickSpacing(node.pr, node.ph, node.p)),
+    b: resolveSpacing(pickSpacing(node.pb, node.pv, node.p)),
+    l: resolveSpacing(pickSpacing(node.pl, node.ph, node.p))
   };
 }
 
@@ -58,14 +64,11 @@ function getPadding(node) {
  * @returns {{ t: number, r: number, b: number, l: number }}
  */
 function getMargin(node) {
-  const m = resolveSpacing(node.m);
-  const mh = resolveSpacing(node.mh);
-  const mv = resolveSpacing(node.mv);
   return {
-    t: resolveSpacing(node.mt) || mv || m,
-    r: resolveSpacing(node.mr) || mh || m,
-    b: resolveSpacing(node.mb) || mv || m,
-    l: resolveSpacing(node.ml) || mh || m
+    t: resolveSpacing(pickSpacing(node.mt, node.mv, node.m)),
+    r: resolveSpacing(pickSpacing(node.mr, node.mh, node.m)),
+    b: resolveSpacing(pickSpacing(node.mb, node.mv, node.m)),
+    l: resolveSpacing(pickSpacing(node.ml, node.mh, node.m))
   };
 }
 
@@ -75,7 +78,7 @@ function getMargin(node) {
  * @returns {number} - Border width (0 or 1)
  */
 function getBorderWidth(node) {
-  if (node.bw) return resolveSpacing(node.bw) > 0 ? 1 : 0;
+  if (node.bw !== undefined && node.bw !== null) return resolveSpacing(node.bw) > 0 ? 1 : 0;
   if (node.bc || node.bs) return 1;
   return 0;
 }
@@ -99,7 +102,7 @@ function measure(node) {
   const padding = getPadding(node);
   const border = getBorderWidth(node);
   const gap = resolveSpacing(node.g);
-  const children = node.children || [];
+  const children = (node.children || []).filter(c => c.pos !== 'abs');
   const d = node.d || 'v';
   
   if (children.length === 0) {
@@ -157,7 +160,7 @@ function layoutNode(node, availW, availH) {
   const border = getBorderWidth(node);
   const gap = resolveSpacing(node.g);
   const d = node.d || 'v';
-  const children = node.children || [];
+  const children = (node.children || []).filter(c => c.pos !== 'abs');
   
   if (children.length === 0) return;
   
@@ -266,6 +269,7 @@ function positionNode(node, row, col) {
   let cursorCol = col + padding.l + border;
   
   for (const child of node.children) {
+    if (child.pos === 'abs') continue;
     const margin = getMargin(child);
     
     // Apply margin
@@ -302,21 +306,16 @@ function positionNode(node, row, col) {
  * Collect and position absolute nodes.
  * @param {object} node
  * @param {Array} absolutes - Collector array
- * @param {number} parentRow
- * @param {number} parentCol
+ * @param {object|null} parent
  */
-function collectAbsolutes(node, absolutes, parentRow, parentCol) {
+function collectAbsolutes(node, absolutes, parent = null) {
   if (node.pos === 'abs') {
-    const top = node.top || 0;
-    const left = node.left || 0;
-    node.row = parentRow + top;
-    node.col = parentCol + left;
-    absolutes.push(node);
+    absolutes.push({ node, parent });
   }
   
   if (node.children) {
     for (const child of node.children) {
-      collectAbsolutes(child, absolutes, node.row || parentRow, node.col || parentCol);
+      collectAbsolutes(child, absolutes, node);
     }
   }
 }
@@ -350,14 +349,17 @@ export function layout(tree, viewport) {
   
   // Handle absolute positioning
   const absolutes = [];
-  collectAbsolutes(root, absolutes, 1, 1);
-  absolutes.sort((a, b) => (a.z || 0) - (b.z || 0));
+  collectAbsolutes(root, absolutes);
+  absolutes.sort((a, b) => (a.node.z || 0) - (b.node.z || 0));
   
   // Layout absolute nodes
-  for (const abs of absolutes) {
+  for (const { node: abs, parent } of absolutes) {
     const w = resolveSize(abs.w, viewport.cols);
     const h = resolveSize(abs.h, viewport.rows);
     layoutNode(abs, w, h);
+    const parentRow = parent && parent.row !== undefined ? parent.row : 1;
+    const parentCol = parent && parent.col !== undefined ? parent.col : 1;
+    positionNode(abs, parentRow + (abs.top || 0), parentCol + (abs.left || 0));
   }
   
   return root;

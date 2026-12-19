@@ -8,6 +8,15 @@ const ESC = '\x1b';
 const BEL = '\x07';
 
 /**
+ * Strip ESC and BEL so a value cannot end its OSC sequence early.
+ * @param {*} value
+ * @returns {string}
+ */
+function stripOsc(value) {
+  return String(value ?? '').replace(/[\x1b\x07]/g, '');
+}
+
+/**
  * Render a control node.
  * @param {object} node - Control node
  * @param {object} styles - Named styles dictionary
@@ -25,7 +34,7 @@ export function renderControl(node, styles, inheritedStyle = {}) {
     case 'scrollRegion':
       return renderScrollRegion(node);
     case 'title':
-      return `${ESC}]0;${node.text}${BEL}`;
+      return `${ESC}]0;${stripOsc(node.text)}${BEL}`;
     case 'link':
       return renderLink(node, styles, inheritedStyle);
     case 'altBuffer':
@@ -75,7 +84,7 @@ function renderClear(node) {
     screen: '2J', screenEnd: '0J', screenStart: '1J', screenAll: '3J',
     line: '2K', lineEnd: '0K', lineStart: '1K'
   };
-  return `${ESC}[${modes[node.mode] || '2J'}`;
+  return `${ESC}[${Object.hasOwn(modes, node.mode) ? modes[node.mode] : '2J'}`;
 }
 
 /**
@@ -110,10 +119,11 @@ function renderScrollRegion(node) {
  */
 function renderLink(node, styles, inheritedStyle) {
   const resolvedStyle = mergeStyles(inheritedStyle, resolveStyle(node.style, styles));
+  const text = stripOsc(node.text);
   const styledText = Object.keys(resolvedStyle).length > 0 
-    ? applyStyle(node.text, resolvedStyle) 
-    : node.text;
-  return `${ESC}]8;;${node.url}${BEL}${styledText}${ESC}]8;;${BEL}`;
+    ? applyStyle(text, resolvedStyle)
+    : text;
+  return `${ESC}]8;;${stripOsc(node.url)}${BEL}${styledText}${ESC}]8;;${BEL}`;
 }
 
 /**
@@ -122,7 +132,8 @@ function renderLink(node, styles, inheritedStyle) {
  * @returns {string}
  */
 function renderClipboard(node) {
-  const target = { clipboard: 'c', primary: 'p', select: 's' }[node.target || 'clipboard'];
+  const targets = { clipboard: 'c', primary: 'p', select: 's' };
+  const target = Object.hasOwn(targets, node.target) ? targets[node.target] : 'c';
   const encoded = Buffer.from(node.content).toString('base64');
   return `${ESC}]52;${target};${encoded}${BEL}`;
 }

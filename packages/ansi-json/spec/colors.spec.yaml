@@ -1,6 +1,6 @@
 file: "../src/index.js"
 group: colors
-suites: [named, hex, rgb, index256, background, combined]
+suites: [named, hex, rgb, index256, background, combined, invalid]
 ---
 # =============================================================================
 # NAMED COLORS (16 standard)
@@ -482,3 +482,49 @@ in:
           fg: "rgb(100,100,100)"
           bg: 232
 out: "\x1b[38;2;100;100;100;48;5;232mX\x1b[0m"
+---
+# =============================================================================
+# INVALID COLORS
+# =============================================================================
+suite: invalid
+exportName: render
+---
+case: prototype name is not a color
+in:
+  - content:
+      - text: "X"
+        style:
+          fg: toString
+out: "X"
+---
+case: short hex is not a color
+in:
+  - content:
+      - text: "X"
+        style:
+          fg: "#fff"
+out: "X"
+---
+case: rgb channel above 255 is not a color
+in:
+  - content:
+      - text: "X"
+        style:
+          fg: "rgb(999,0,0)"
+out: "X"
+---
+case: index above 255 is not a color
+in:
+  - content:
+      - text: "X"
+        style:
+          fg: 999
+out: "X"
+---
+case: fractional index is not a color
+in:
+  - content:
+      - text: "X"
+        style:
+          fg: 1.5
+out: "X"

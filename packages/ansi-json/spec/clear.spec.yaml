@@ -129,3 +129,10 @@ in:
           col: 1
       - "Top left"
 out: "\x1b[?25l\x1b[2J\x1b[1;1HTop left"
+---
+case: unknown clear mode falls back to screen
+in:
+  - content:
+      - ctrl: clear
+        mode: toString
+out: "\x1b[2J"

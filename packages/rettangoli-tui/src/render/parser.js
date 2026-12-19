@@ -41,8 +41,8 @@ export function parseElement(decl) {
         value = value.slice(1, -1);
       }
       // Try to parse as number
-      if (/^\d+$/.test(value)) {
-        value = parseInt(value, 10);
+      if (/^-?\d+(\.\d+)?$/.test(value)) {
+        value = Number(value);
       }
       attrs[key] = value;
     } else {

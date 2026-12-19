@@ -229,6 +229,24 @@ out:
   id: "my-complex-id"
   attrs: {}
 ---
+case: negative numeric attribute
+in:
+  - "rtgl-view top=-1"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    top: -1
+---
+case: float numeric attribute
+in:
+  - "rtgl-view flex=1.5"
+out:
+  tag: "rtgl-view"
+  id: null
+  attrs:
+    flex: 1.5
+---
 # =============================================================================
 # BUILD TREE
 # =============================================================================
